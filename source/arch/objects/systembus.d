@@ -23,7 +23,7 @@ struct SystemBus
     ArraySlice!ubyte memoryPool;
     @nogc this
     (
-        ReadResult!(size_t.sizeof)  function(ref SystemBus,size_t) read, 
+        ReadResult!(size_t.sizeof)  function(ref SystemBus,size_t) read,
         InstructionOutcome function(ref SystemBus, size_t, size_t) write,
         size_t memSize
     )
@@ -62,7 +62,7 @@ unittest
 
 /+
 works in this way:
-takes the adress, 
+takes the adress,
 casts the pointer of the base of the memory pool in the systembus plus accessedAdress to ubyte[size_t.sizeof],
 deferencing that if safe, returns it and zero as the statusID if successful, and 1 if unsuccesful.
 +/
@@ -72,7 +72,7 @@ ReadResult!(size_t.sizeof) lazyRead(ref SystemBus sb, size_t accessedAddress){
     ubyte[size_t.sizeof] toBeReturned;
     if(accessedAddress + size_t.sizeof >= sb.memoryPool.length){
         return ReadResult!(size_t.sizeof)(InstructionOutcome(1), toBeReturned);
-    } 
+    }
     else
     {
         returnResultPtr = cast(ubyte[8]*) (sb.memoryPool.ptr + accessedAddress);
@@ -92,6 +92,3 @@ InstructionOutcome lazyWrite(ref SystemBus sb, size_t addressWrittenTo, size_t b
     printf("you should see this if no segfault\n");
     return InstructionOutcome(0);
 }
-
-
-

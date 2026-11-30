@@ -1,4 +1,4 @@
-module arch.objects.core32;
+module arch.objects.core;
 
 import arch.objects.systembus;
 import arch.objects.insoutcome;

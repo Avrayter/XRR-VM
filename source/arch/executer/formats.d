@@ -6,7 +6,7 @@ struct DecodedFormatJ
     uint immX;
 }
 
-DecodedFormatJ decodeJ(unit ins){
+DecodedFormatJ decodeJ(uint ins){
     DecodedFormatJ dj;
     dj.opcode = cast (ubyte) ins & 0x000000FF;
     dj.immX = (ins & 0xFFFFFF00) << 8;
@@ -21,7 +21,7 @@ struct DecodedFormatW
     ubyte specZ;
 }
 
-DecodedFormatW decodeW(unit ins){
+DecodedFormatW decodeW(uint ins){
     DecodedFormatW dw;
     dw.opcode = cast (ubyte) ins & 0x000000FF;
     dw.regY = cast (ubyte) ((ins & 0x00001F00) << 8);
@@ -33,7 +33,7 @@ DecodedFormatW decodeW(unit ins){
 struct DecodedFormatO
 {
     ubyte opcode;
-    ubyte regdY;
+    ubyte regY;
     ubyte regZ;
     ubyte regX;
     ubyte specV;
@@ -54,7 +54,7 @@ DecodedFormatO decodeO(uint ins){
 struct DecodedFormatP
 {
     ubyte opcode;
-    ubyte regdY;
+    ubyte regY;
     ubyte regZ;
     ubyte regX;
     ubyte specV;
@@ -88,6 +88,7 @@ DecodedFormatS decodeS(uint ins){
     ds.regZ = cast (ubyte) ((ins & 0x0003E000) << 13);
     ds.immV = cast (ushort) ((ins & 0x0FFC0000) << 13);
     ds.specW = cast (ubyte) ((ins & 0xF0000000) << 28);
+    return ds;
 }
 
 struct DecodedFormatT

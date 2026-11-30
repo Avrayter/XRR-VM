@@ -109,15 +109,15 @@ wbc %Y, [bottom half of x], [3 bit # for position]
     4 - bitwise and, asm is "bwet, %Y, %Z, %X"
     5 - bitwise or, asm is "bwor, %Y, %Z, %X"
     6 - bitwise xor, asm is "bwxo, %Y, %Z, %X"
-    7 - multiply (both signed) (bottom 64 bits of result but sign bit is kept), asm is "mlbs, %Y, %Z, %X",
-    8 - multiply (overflow), asm is "mul, %Y, %Z, %X".
+    7 - left shift of %Z by %X put in %Y. asm is "sflt %Y, %Z, %X".
+    8 - multiply, asm is "mul, %Y, %Z, %X".
     9 - multiply (both signed), top 64 bits of result, asm is "mlhs, %Y, %Z, %X".
     10 - multiply (both unsigned), top 64 bits of result, assembly is "mlh %Y, %Z, %X"
     11 - sets register Y to 1 if %Z is the same as %X, else sets to 0, asm is "eqb %Y, %Z, %X".
-    12 - sets %Y to 1 if %Z > %X (unsigned), else set to 0.
-    13 - sets %Y to 1 if %Z > %X (signed), else set to 0.
-    14 - sets %Y to 1 if %Z <= %X (unsigned), else set to 0.
-    15 - sets %Y to 1 if %Z <= %X (signed), else set to 0.
+    12 - sets %Y to 1 if %Z > %X (unsigned), else set to 0. asm is "gtu %Y, %Z, %X"
+    13 - sets %Y to 1 if %Z > %X (signed), else set to 0. asm is "sgt %Y, %Z, %X"
+    14 - sets %Y to 1 if %Z <= %X (unsigned), else set to 0. "lteu %Y, %Z, %X"
+    15 - sets %Y to 1 if %Z <= %X (signed), else set to 0.  "lte %Y, %Z, %X"
     with V being 1, by values of W:
     0 - pc to the adress in %Y if %X == %Z, asm is "beq %Y, %Z, %X"
     1 - pc to the adress in %Y if %X != %Z, asm is "bneq %Y, %Z, %X"
@@ -126,7 +126,6 @@ wbc %Y, [bottom half of x], [3 bit # for position]
     4 - pc to the adress in %Y if %Z > %X (signed) asm is "bgt, %Y, %Z, %X"
     5 - pc to the adress in %Y if %Z <= %X (signed) asm is "ble, %Y, %Z, %X"
     with V being 2, by values of W:
-    0 - left shift of %Z by %X put in %Y.
 0x09 - format W,set Y to the current program counter.
 0x0a - format W, if Z is zero, halts untill interrupted if %X is not zero, else, turn off computer.
  if Z is not zero, then if Z is odd it waits until interupted and if even turns off computer.
@@ -138,12 +137,12 @@ that is the xrrl base isa.
 There is also:
 XRRL division extension:
 0x08, format O, by values of W, this is for V = 2:
-    1: unsigned / unsigned to unsigned, integer floor division
-    2: signed / signed to signed integer floor division
-    3: unsigned / signed to signed integer floor division
-    4: modulo (unsigned)
-    5: modulo (signed, like in C)
-    6: modulo (signed, like in python)
+    0: unsigned / unsigned to unsigned, integer floor division
+    1: signed / signed to signed integer floor division
+    2: unsigned / signed to signed integer floor division
+    3: modulo (unsigned)
+    4: modulo (signed, like in C)
+    5: modulo (signed, like in python)
 0x0e, format W, do operation of %Y by X as so, by calues of Z:
     0: unsigned / unsigned to unsigned, integer floor division
     1: signed / signed to signed integer floor division
